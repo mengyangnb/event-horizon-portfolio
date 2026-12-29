@@ -1,8 +1,6 @@
 # Orbit · Event Horizon Portfolio
 
-An offline, bilingual portfolio with an interactive WebGL 2 black hole, a journal and a folding gallery. Build a standalone HTML file using only Python 3.9+.
-
-实时黑洞个人网站模板，支持中英文切换。拖动旋转视角，滚轮缩放，双击复位。按 R 飞越黑洞，F 进入沉浸模式，空格暂停，Esc 退出。控制面板可以切换光影和版画风格，也能保存当前画面。没有 WebGL 2 时自动切换到 Canvas 渲染。
+致敬最难复习、知识点最乱、最牢的计算机图形学🫡
 
 ## Quick start · 本地运行
 
