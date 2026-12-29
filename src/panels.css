@@ -1,0 +1,24 @@
+#about-sheet{position:fixed;z-index:2;inset:var(--edge-top) auto 15vh var(--col);width:min(42vw,650px);overflow:auto}
+.v3-about{font:400 clamp(21px,2vw,35px)/1.7 system-ui;color:#faf6ee;padding:10px}
+.v3-about mark{background:#ffbe81;display:inline-block;transform:rotate(-2deg)}
+.v3-about a{text-decoration:underline;text-underline-offset:.2em}
+#gallery{position:fixed;inset:0;z-index:50}
+.album{display:grid;height:100%;grid-template-rows:72% 28%;background:#0c0b0b;color:ivory}
+.album .return{position:absolute;top:20px;left:20px;z-index:1;padding:12px 20px;background:#1119;border-radius:32px}
+.frames,.album footer{display:flex;min-height:0}
+.frames button{flex:1;min-width:0;overflow:hidden;transition:flex .6s,filter .4s;filter:brightness(.5)}
+.frames button[aria-pressed=true]{flex:5;filter:none}
+.frames img{display:block;width:100%;height:100%;object-fit:cover}
+.single img{object-fit:contain}
+.album footer{align-items:center;padding:0 4vw}
+.album strong{margin-right:auto;font:normal min(13vw,20vh) Georgia,serif}
+.album footer button{font-size:24px;padding:12px}
+@media(max-width:810px){
+  #about-sheet{inset:calc(var(--edge-top) + 105px) var(--edge-r) 5vh var(--edge-l);width:auto}
+  .frames button[aria-pressed=true]{flex:14}
+}
+@media(prefers-reduced-motion:no-preference){
+  .album{animation:cover-album .65s both}
+  .album footer{animation:cover-album .45s .18s both}
+  @keyframes cover-album{from{opacity:0;transform:translateY(6%)}}
+}

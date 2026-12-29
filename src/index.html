@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN" data-page="home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0c0c">
+  <meta name="description" content="实时黑洞与个人作品集。">
+  <title>Orbit</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d0d' rx='14'/%3E%3Cg fill='none' stroke='%23fdaa66' transform='rotate(-15 32 32)'%3E%3Ccircle cx='32' cy='32' r='19' stroke-width='2.3'/%3E%3Cpath d='M2 33Q10 33 14 25A19 19 0 0 1 50 25Q54 33 62 33Q32 42 2 33Z' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="writing.css">
+  <link rel="stylesheet" href="panels.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5.5 18.5 18 6M6 6h12v12"/></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+      <symbol id="sliders" viewBox="0 0 24 24"><path d="M2.7 7h4.5m4.4 0h9.7M2.7 17h10m4.4 0h4.2"/><circle cx="9.4" cy="7" r="2.2"/><circle cx="14.9" cy="17" r="2.2"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.8v16.4L20 12z"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.1"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+      <symbol id="contract" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></symbol>
+      <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7.5h4l1.8-3h6.4l1.8 3h4a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+      <symbol id="reprise" viewBox="0 0 24 24"><path d="M4 8.7A8.45 8.45 0 1 1 4.3 16M4 3.8v5.8h5.8"/></symbol>
+      <symbol id="horizon" viewBox="0 0 30 24"><g transform="rotate(-15 15 12)"><path d="M.8 12.3Q4.8 12.4 6.6 9a9 9 0 0 1 16.8 0q1.8 3.4 5.8 3.3-14.2 4.4-28.4 0Z"/><path d="M6.8 16a9.2 9.2 0 0 0 16.4 0"/></g></symbol>
+    </defs>
+  </svg>
+  <div id="stage" tabindex="0" role="img" aria-label="实时黑洞，可用方向键旋转，加减号缩放，数字 0 复位" data-a11y="stage">
+    <canvas id="cosmos" aria-hidden="true"></canvas>
+  </div>
+  <div id="shade" aria-hidden="true"></div>
+  <header class="identity" id="head">
+    <h1><a href="#home" class="name" id="name" data-a11y="home" aria-label="Orbit · 返回首页">Orbit</a></h1>
+    <nav id="nav" data-a11y="nav" aria-label="个人主页">
+      <a href="#about" data-dest="about"><span data-text="about">关于</span></a>
+      <a href="#projects" data-dest="projects"><span data-text="projects">项目</span></a>
+      <a href="#writing" data-dest="writing"><span data-text="writing">文章</span></a>
+      <a href="#gallery" data-dest="gallery"><span data-text="gallery">摄影集</span></a>
+    </nav>
+  </header>
+  <main class="reading" tabindex="-1" id="reading" hidden>
+    <div class="column" id="column"></div>
+    <a href="#home" class="text-button return-link"><svg class="ico" aria-hidden="true"><use href="#back"/></svg><span data-text="back">返回黑洞</span></a>
+  </main>
+  <main id="writing" tabindex="-1" hidden></main>
+  <main id="about-sheet" tabindex="-1" hidden></main>
+  <main id="gallery" tabindex="-1" hidden></main>
+  <aside id="controls" class="controls" aria-label="视角控制" data-a11y="controls" hidden>
+    <div class="control-title">
+      <span data-text="camera">镜头</span>
+      <button id="replay" class="text-button"><svg class="ico" aria-hidden="true"><use href="#reprise"/></svg><span data-text="replay">重播开场</span></button>
+      <button id="close-controls" data-a11y="close" aria-label="关闭"><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="presets" role="group" data-a11y="camera" aria-label="镜头">
+      <button class="preset" data-preset="origin" data-text="origin">初始</button>
+      <button class="preset" data-preset="far" data-text="far">远眺</button>
+      <button class="preset" data-preset="pole" data-text="pole">俯瞰</button>
+      <button class="preset" data-preset="rim" data-text="rim">贴盘</button>
+      <button class="preset" data-preset="near" data-text="near">近掠</button>
+    </div>
+    <div class="looks" role="group" aria-label="风格" data-a11y="style">
+      <span data-text="style">风格</span>
+      <button data-mode="light" data-text="cinema">光影</button>
+      <button data-mode="ink" data-text="ink">版画</button>
+      <small id="cpu" data-text="cpu" hidden>简化渲染</small>
+    </div>
+    <div class="adjustments">
+      <label for="print"><span data-text="print">网点</span><input id="print" type="range" max="100" min="0" value="65"></label>
+      <label for="light"><span data-text="light">亮度</span><input id="light" type="range" max="170" min="45" value="100"></label>
+    </div>
+    <div class="control-end">
+      <button id="save" class="text-button"><svg class="ico" aria-hidden="true"><use href="#camera"/></svg><span data-text="save">保存画面</span></button>
+      <button id="reset" class="text-button" data-text="reset">重置</button>
+    </div>
+  </aside>
+  <footer class="dock" id="dock">
+    <div id="tools" class="tools">
+      <div class="actions">
+        <button id="fly" class="text-button"><svg class="ico orbit-icon" aria-hidden="true"><use href="#horizon"/></svg><span data-text="fly">飞越黑洞</span></button>
+        <button id="settings" aria-controls="controls" aria-expanded="false" class="text-button"><svg class="ico" aria-hidden="true"><use href="#sliders"/></svg><span data-text="control">控制</span></button>
+      </div>
+      <div class="hint"><span data-text="hint" class="desktop-hint">拖动旋转 · 滚轮缩放</span><span data-text="touch" class="touch-hint">拖动旋转 · 双指缩放</span></div>
+    </div>
+    <div class="utilities" id="utilities">
+      <button type="button" id="score" class="sound-wave" data-sound-toggle aria-pressed="false" aria-label="开启配乐" title="开启配乐"></button>
+      <button id="language" aria-label="Switch to English" title="Switch to English" lang="en">EN</button>
+      <button id="motion" data-a11y="pause" aria-label="暂停动画" title="暂停动画"><svg class="ico" aria-hidden="true"><use href="#pause"/></svg></button>
+      <button id="expand-view" data-a11y="expand" aria-label="沉浸模式" title="沉浸模式"><svg class="ico" aria-hidden="true"><use href="#expand"/></svg></button>
+    </div>
+  </footer>
+  <button id="exit" class="text-button escape" hidden><svg class="ico" aria-hidden="true"><use href="#close"/></svg><span data-text="end">结束飞越</span></button>
+  <div id="status" role="status" aria-live="polite"></div>
+  <noscript><p>请启用 JavaScript 查看交互页面。</p></noscript>
+  <script src="scene-light.js"></script>
+  <script src="scene-ink.js"></script>
+  <script src="fallback.js"></script>
+  <script src="camera.js"></script>
+  <script src="data.js"></script>
+  <script src="photos.js"></script>
+  <script type="application/json" id="journal-data">[]</script>
+  <script>window.sitePosts=JSON.parse(document.getElementById('journal-data').textContent);</script>
+  <script src="writing.js"></script>
+  <script src="panels.js"></script>
+  <script type="application/json" id="score-data">{}</script>
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

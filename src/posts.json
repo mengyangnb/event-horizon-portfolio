@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "orbit",
+    "date": "2025-01-01",
+    "category": "essay",
+    "title": ["光环的另一面", "Beyond the ring"],
+    "summary": ["试着从侧面观察吸积盘。", "Try looking at the disk edge-on."],
+    "body": ["拖动首页的星空，把视线降到盘面附近。远侧的光沿着弯曲的路径抵达眼前，在黑洞上方形成一条弧。\\n\\n回到[首页](home)，也可以在控制面板切换视角。","Drag the sky on the home page until the disk is almost edge-on. Light from the far side curves into view as an arc above the shadow.\\n\\nReturn [home](home) to explore the camera presets."]
+  }
+]

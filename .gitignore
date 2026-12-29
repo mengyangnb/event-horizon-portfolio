@@ -1,0 +1,6 @@
+/index.html
+.DS_Store
+__pycache__/
+src/audio/
+src/photos/
+.env*
